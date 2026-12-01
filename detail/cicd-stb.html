@@ -895,6 +895,19 @@
 							<td>Rencana; sengaja ditunda</td>
 						</tr>
 					</table>
+					<h3>Istilah penting dengan bahasa sederhana</h3>
+					<ul>
+						<li><strong>CI/CD:</strong> cara mengotomatisasi proses pemeriksaan dan pengiriman perubahan aplikasi. Pada panduan ini, fokusnya adalah deployment otomatis.</li>
+						<li><strong>Workflow:</strong> berkas aturan berformat YAML di repository yang menjelaskan kapan dan langkah apa yang dijalankan GitHub Actions.</li>
+						<li><strong>Runner:</strong> komputer atau server yang benar-benar menjalankan perintah dalam workflow. Di sini, runner adalah STB HG680P.</li>
+						<li><strong>Checkout:</strong> langkah mengambil salinan kode repository ke folder kerja runner. Ini bukan folder website yang sedang melayani pengunjung.</li>
+						<li><strong>Deploy:</strong> menyalin atau memasang versi kode yang dipilih ke folder aplikasi yang digunakan website.</li>
+						<li><strong>Health check:</strong> pemeriksaan sederhana untuk mengetahui apakah website merespons. HTTP 200 berarti permintaan berhasil, tetapi belum otomatis membuktikan kode terbaru sudah tampil.</li>
+					</ul>
+					<div class="note">
+						<strong>Gambaran singkat:</strong> GitHub menyimpan kode dan aturan workflow; runner di STB mengambil pekerjaan melalui koneksi keluar; script deploy memasang kode ke lokasi website; lalu workflow memeriksa apakah website merespons.
+						Dokumentasi resmi: <a href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application" target="_blank" rel="noopener noreferrer">menjalankan runner sebagai service</a> dan <a href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener noreferrer">panduan keamanan GitHub Actions</a>.
+					</div>
 				</div>
 			</section>
 			<section class="sec" id="metode">
@@ -1031,17 +1044,34 @@ chown -R fnet1:fnet1 /opt/actions-runner</code></pre>
 						>), jadi runner dijalankan oleh user biasa <code>fnet1</code>.
 					</p>
 					<h3>Registrasi runner</h3>
-					<pre><code>runuser -u fnet1 -- bash -c &#x27;cd /opt/actions-runner &amp;&amp; ./config.sh --unattended --url https://github.com/muhammadariqm/CMS --token TOKEN_DARI_GITHUB --name stb-hg680p --labels self-hosted,Linux,ARM64,stb-hg680p&#x27;</code></pre>
+					<pre><code>sudo -iu fnet1
+cd /opt/actions-runner
+
+read -rsp "Token registrasi: " RUNNER_TOKEN
+echo
+
+./config.sh --unattended \
+  --url https://github.com/muhammadariqm/CMS \
+  --token "$RUNNER_TOKEN" \
+  --name stb-hg680p \
+  --labels self-hosted,Linux,ARM64,stb-hg680p
+
+unset RUNNER_TOKEN
+exit</code></pre>
 					<div class="warn">
-						<code>TOKEN_DARI_GITHUB</code> adalah placeholder. Ambil token baru
-						dari <em>Settings → Actions → Runners → New self-hosted runner</em>.
-						Token bersifat sementara; jangan di-commit atau dikirim ke chat.
+						Ambil token baru dari <em>Settings → Actions → Runners → New self-hosted runner</em>.
+						Cara <code>read -s</code> mencegah token terlihat saat diketik dan tidak
+						menaruh token secara langsung di riwayat perintah. Namun, token tetap
+						dipakai sebagai argumen proses saat registrasi berlangsung. Karena itu,
+						lakukan registrasi di server tepercaya, jangan merekam layar atau
+						membagikan output terminal, dan biarkan token kedaluwarsa setelah
+						digunakan. Jangan pernah memasukkan token asli ke dokumentasi atau Git.
 					</div>
 					<h3>Jalankan sebagai service</h3>
 					<pre><code>cd /opt/actions-runner
 ./svc.sh install fnet1
-./svc.sh start
-./svc.sh status</code></pre>
+sudo ./svc.sh start
+sudo ./svc.sh status</code></pre>
 					<div class="ok">
 						Status <code>active (running)</code>, log menampilkan
 						<em>Connected to GitHub</em> dan <em>Listening for Jobs</em>.
@@ -1159,7 +1189,12 @@ jobs:
 						</li>
 						<li>
 							Tanpa <code>--delete</code>, file yang sudah dihapus dari GitHub
-							bisa tertinggal di folder live. Ini disengaja untuk deploy awal.
+							bisa tertinggal di folder live. Ini mengurangi risiko menghapus
+							file upload atau konten yang tidak dikelola Git, tetapi dapat
+							menyisakan file kode lama. Jangan menambahkan <code>--delete</code>
+							sebelum daftar folder yang harus dipertahankan (misalnya
+							<code>.env</code>, <code>storage</code>, media/upload, dan backup)
+							dipastikan serta dikecualikan dengan benar.
 						</li>
 					</ul>
 				</div>
@@ -1184,13 +1219,18 @@ docker ps</code></pre>
 						website tetap merespons setelah deploy.
 					</div>
 					<div class="note">
-						<strong>Catatan:</strong> Run sukses belum membuktikan perubahan
-						kode tampil di website. Uji dengan perubahan teks kecil pada halaman
-						publik, push, lalu cek apakah workflow jalan otomatis, teks berubah,
-						dan folder media serta konfigurasi tetap utuh. Warning
-						<em>Node.js 20 deprecated</em> pada
-						<code>actions/checkout@v4</code> bukan kegagalan; naikkan versinya
-						nanti.
+						<strong>Catatan:</strong> Run sukses dan HTTP 200 hanya membuktikan
+						job selesai serta endpoint merespons. Keduanya belum membuktikan
+						perubahan kode terbaru benar-benar tampil. Uji dengan perubahan teks
+						kecil yang aman pada halaman publik, push ke <code>main</code>, lalu
+						pastikan workflow berjalan, teks baru terlihat dari browser, dan
+						folder media, upload, konfigurasi, serta data CMS tetap utuh. Pada saat dokumentasi ini diperiksa (1 Desember 2026),
+						repository resmi <code>actions/checkout</code> sudah menampilkan
+						rilis mayor v7. Versi v4 pada catatan ini dipertahankan sebagai
+						versi yang pernah diuji, bukan rekomendasi versi terbaru. Sebelum
+						mengubahnya ke <code>actions/checkout@v7</code>, perbarui dan
+						verifikasi versi GitHub Actions Runner agar mendukung runtime yang
+						dibutuhkan action tersebut. Uji workflow setelah pembaruan.
 					</div>
 				</div>
 			</section>
@@ -1201,6 +1241,13 @@ docker ps</code></pre>
 					<span class="tag t-red">SECURITY</span>
 				</div>
 				<div class="sec-body">
+					<p>
+						Pemblokiran klik kanan, tombol F12, atau shortcut developer tools
+						tidak melindungi kode maupun rahasia website. Pengunjung tetap dapat
+						mengakses sumber halaman melalui cara lain. Keamanan harus dilakukan
+						di server: jangan publikasikan rahasia, batasi izin file, dan lindungi
+						akses repository.
+					</p>
 					<ul>
 						<li>
 							Self-hosted runner menjalankan perintah langsung di STB. Pakai
@@ -1222,6 +1269,29 @@ docker ps</code></pre>
 						</li>
 						<li>Port SSH 22 tidak perlu dibuka ke internet untuk alur ini.</li>
 					</ul>
+					<div class="warn">
+						<strong>Perhatian: grup docker dapat setara dengan akses root.</strong>
+						Jika user <code>fnet1</code> menjadi anggota grup <code>docker</code>,
+						user tersebut umumnya dapat mengendalikan Docker daemon dan berpotensi
+						mendapatkan hak setara root. Dalam kondisi itu, pernyataan bahwa
+						akses root hanya diberikan melalui satu script sudo belum sepenuhnya
+						benar. Periksa keanggotaan grup sebelum menyimpulkan pembatasan hak
+						akses sudah aman. Jangan menghapus keanggotaan grup sebelum memastikan
+						script deploy memang tidak memerlukan Docker.
+					</div>
+					<h3>Pemeriksaan keamanan yang disarankan</h3>
+					<pre><code>id fnet1
+getent group docker
+sudo stat -c '%A %U:%G %n' /usr/local/sbin/deploy-cms
+sudo stat -c '%A %U:%G %n' /etc/sudoers.d/deploy-cms
+sudo visudo -cf /etc/sudoers.d/deploy-cms</code></pre>
+					<p>
+						Periksa bahwa script deploy dan file sudoers tidak dapat diubah
+						oleh user runner atau user biasa. Aturan sudoers harus mengizinkan
+						hanya perintah yang memang diperlukan. Karena isi script dan
+						sudoers tidak tersedia dalam dokumentasi ini, keamanan keduanya
+						belum dapat dinyatakan lolos audit.
+					</p>
 					<div class="warn">
 						Private key <code>stb_deploy</code> yang pernah dibuat jangan
 						dibagikan. Bila sudah tidak dipakai, hapus file key dan public
@@ -1266,10 +1336,14 @@ docker ps</code></pre>
 			</section>
 			<section class="end">
 				<p>
-					<strong>CI/CD Home Server STB HG680P</strong><br />Disusun dari
-					catatan proses pemasangan, bukan audit langsung pada server. Jangan
-					memasukkan password, token, private key, atau isi file environment ke
-					dokumen yang dibagikan.
+					<strong>CI/CD Home Server STB HG680P</strong><br />Dokumen ini
+					diperiksa dari isi catatan dan dokumentasi resmi GitHub, bukan dari
+					pemeriksaan langsung terhadap server. Status yang disebut “sudah
+					berjalan” adalah hasil yang tercatat saat dokumentasi dibuat. Isi
+					aktual script deploy, sudoers, konfigurasi runner, dan workflow di
+					repository tetap perlu dicocokkan sebelum dokumen dijadikan bukti audit.
+					Jangan memasukkan password, token, private key, atau isi file environment
+					ke dokumen yang dibagikan.
 				</p>
 				<a class="btn" href="../index.html#projects"
 					>← Kembali</a
@@ -1355,25 +1429,6 @@ docker ps</code></pre>
 			})();
 		</script>
 
-		<script>
-			// 1. Matikan klik kanan
-			document.addEventListener("contextmenu", (e) => e.preventDefault());
 
-			// 2. Blokir shortcut inspect / view source / save
-			document.addEventListener("keydown", (e) => {
-				const key = e.key.toLowerCase();
-				const blocked =
-					e.key === "F12" ||
-					(e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
-					(e.ctrlKey && ["u", "s"].includes(key)) ||
-					(e.metaKey && e.altKey && ["i", "j", "c", "u"].includes(key)); // Mac
-				if (blocked) e.preventDefault();
-			});
-
-			// 3. Matikan drag gambar
-			document.addEventListener("dragstart", (e) => {
-				if (e.target.tagName === "IMG") e.preventDefault();
-			});
-		</script>
 	</body>
 </html>
