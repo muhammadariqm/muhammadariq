@@ -58,6 +58,50 @@
 
 		<!-- ABOUT -->
 		<section class="about reveal" id="about">
+			<svg class="infinity-bg" viewBox="0 0 800 400" aria-hidden="true">
+				<defs>
+					<path
+						id="infPath"
+						pathLength="100"
+						d="M 400 200 C 460 120, 540 60, 620 60 C 720 60, 760 130, 760 200
+         C 760 270, 720 340, 620 340 C 540 340, 460 280, 400 200
+         C 340 120, 260 60, 180 60 C 80 60, 40 130, 40 200
+         C 40 270, 80 340, 180 340 C 260 340, 340 280, 400 200 Z" />
+					<filter id="infBlur" x="-20%" y="-40%" width="140%" height="180%">
+						<feGaussianBlur stdDeviation="8" />
+					</filter>
+				</defs>
+
+				<!-- halo pendar -->
+				<use href="#infPath" class="inf-halo" filter="url(#infBlur)" />
+
+				<!-- untai pita (sedikit bergeser supaya terlihat berlapis) -->
+				<use
+					href="#infPath"
+					class="inf-base"
+					transform="translate(400 200) scale(1 0.86) translate(-400 -200)" />
+				<use
+					href="#infPath"
+					class="inf-strand s2"
+					transform="translate(400 200) scale(1 0.93) rotate(-1.5) translate(-400 -200)" />
+				<use href="#infPath" class="inf-strand s3" />
+				<use
+					href="#infPath"
+					class="inf-strand s4"
+					transform="translate(400 200) scale(1 1.07) rotate(1.5) translate(-400 -200)" />
+				<use
+					href="#infPath"
+					class="inf-base"
+					transform="translate(400 200) scale(1.03 1.13) translate(-400 -200)" />
+
+				<!-- cahaya tebal yang berlari -->
+				<use href="#infPath" class="inf-run r1" />
+				<use href="#infPath" class="inf-run r2" />
+
+				<!-- partikel (diisi lewat JS) -->
+				<g class="sparkles"></g>
+			</svg>
+			
 			<h2>Tentang Saya</h2>
 
 			<div class="about-wrapper">

@@ -808,3 +808,132 @@ img {
   -webkit-user-drag: none;
   user-select: none;
 }
+
+.infinity-bg {
+  --inf-1: #fff;   /* warna untai 1 */
+  --inf-2: #fff;   /* warna untai 2 */
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1300px, 130vw);
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  animation: infBreath 6s ease-in-out infinite;
+}
+
+.infinity-bg use {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* halo tebal yang berpendar di belakang */
+.inf-halo {
+  stroke: var(--inf-1);
+  stroke-width: 16;
+  opacity: 0.3;
+}
+
+/* untai tipis redup (pembentuk pita) */
+.inf-base {
+  stroke: var(--inf-1);
+  stroke-width: 1.5;
+  opacity: 0.22;
+}
+
+/* untai yang mengalir */
+.inf-strand {
+  filter: drop-shadow(0 0 4px var(--inf-1));
+}
+.s2 {
+  stroke: var(--inf-2);
+  stroke-width: 2.5;
+  stroke-dasharray: 28 22;
+  opacity: 0.7;
+  animation: infFlow 9s linear infinite;
+}
+.s3 {
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-dasharray: 14 36;
+  animation: infFlow 7s linear infinite;
+}
+.s4 {
+  stroke: var(--inf-2);
+  stroke-width: 2.5;
+  stroke-dasharray: 28 22;
+  opacity: 0.7;
+  animation: infFlowRev 11s linear infinite;
+}
+
+/* cahaya tebal yang berlari */
+.inf-run {
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-dasharray: 7 93;
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px var(--inf-1));
+  animation: infFlow 6s linear infinite;
+}
+.r2 {
+  animation-delay: -3s;
+}
+
+/* partikel berkelap-kelip */
+.sparkles circle {
+  fill: #fff;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 3px #fff);
+  animation: twinkle var(--d, 3s) ease-in-out infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+@keyframes infFlow    { to { stroke-dashoffset: -100; } }
+@keyframes infFlowRev { to { stroke-dashoffset: 100; } }
+@keyframes infBreath  { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes twinkle {
+  0%, 100% { opacity: 0;   transform: scale(0.4); }
+  50%      { opacity: 0.95; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-bg, .infinity-bg use, .sparkles circle { animation: none; }
+  .sparkles circle { opacity: 0.6; }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .infinity-bg {
+    width: 105vw;          /* muat di layar, tidak terpotong */
+    top: 250px;            /* posisi di belakang foto, sesuaikan */
+    opacity: 0.6;
+  }
+
+  .inf-halo {
+    stroke-width: 10;
+    opacity: 0.2;
+  }
+  .inf-run {
+    stroke-width: 5;
+  }
+  .s3 {
+    stroke-width: 3;
+  }
+
+  /* kotak teks lebih nyaman dibaca */
+  .about-text {            /* sesuaikan dengan class kotak teksmu */
+    width: 100%;
+    padding: 1.2rem;
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .about-text p {
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 0.9rem;
+  }
+}
