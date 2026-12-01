@@ -310,5 +310,26 @@
 				Developed as Creative Frontend Interactive Story Project
 			</div>
 		</div>
+
+		<script>
+			// 1. Matikan klik kanan
+			document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+			// 2. Blokir shortcut inspect / view source / save
+			document.addEventListener("keydown", (e) => {
+				const key = e.key.toLowerCase();
+				const blocked =
+					e.key === "F12" ||
+					(e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+					(e.ctrlKey && ["u", "s"].includes(key)) ||
+					(e.metaKey && e.altKey && ["i", "j", "c", "u"].includes(key)); // Mac
+				if (blocked) e.preventDefault();
+			});
+
+			// 3. Matikan drag gambar
+			document.addEventListener("dragstart", (e) => {
+				if (e.target.tagName === "IMG") e.preventDefault();
+			});
+		</script>
 	</body>
 </html>
