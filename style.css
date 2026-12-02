@@ -905,12 +905,43 @@ img {
   .sparkles circle { opacity: 0.6; }
 }
 
+/* DESKTOP: pembungkus tidak punya kotak sendiri,
+   infinity tetap di tengah section seperti semula */
+.heading-infinity {
+  display: contents;
+}
+
+/* h2 harus di atas infinity (desktop dan mobile) */
+.heading-infinity h2 {
+  position: relative;
+  z-index: 1;
+}
+
+/* animasi "bernapas" versi mobile (lebih redup supaya teks terbaca) */
+@keyframes infBreathMobile {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.65; }
+}
+
 /* ===== MOBILE ===== */
 @media (max-width: 768px) {
+  /* pembungkus aktif: infinity berada di belakang judul */
+  .heading-infinity {
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 0;
+  }
+  .heading-infinity h2 {
+    margin: 0;
+  }
+
   .infinity-bg {
-    width: 105vw;          /* muat di layar, tidak terpotong */
-    top: 250px;            /* posisi di belakang foto, sesuaikan */
-    opacity: 0.6;
+    width: 100%;           /* jangan lebih dari 100%, nanti bisa digeser lagi */
+    max-width: 100%;
+    animation-name: infBreathMobile;
+	top: 40%;
   }
 
   .inf-halo {
@@ -923,17 +954,16 @@ img {
   .s3 {
     stroke-width: 3;
   }
+}
 
-  /* kotak teks lebih nyaman dibaca */
-  .about-text {            /* sesuaikan dengan class kotak teksmu */
-    width: 100%;
-    padding: 1.2rem;
-    background: rgba(0, 0, 0, 0.85);
+/* taruh paling akhir supaya tidak tertimpa aturan mobile di atas */
+@media (prefers-reduced-motion: reduce) {
+  .infinity-bg,
+  .infinity-bg use,
+  .sparkles circle {
+    animation: none;
   }
-  .about-text p {
-    text-align: left;
-    font-size: 0.9rem;
-    line-height: 1.7;
-    margin-bottom: 0.9rem;
+  .sparkles circle {
+    opacity: 0.6;
   }
 }
