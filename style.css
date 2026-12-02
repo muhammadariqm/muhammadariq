@@ -941,7 +941,7 @@ img {
     width: 100%;           /* jangan lebih dari 100%, nanti bisa digeser lagi */
     max-width: 100%;
     animation-name: infBreathMobile;
-	top: 40%;
+	top: 42%;
   }
 
   .inf-halo {
