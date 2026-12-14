@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Dokumentasi visual website ESA Labs." />
+		<title>Dokumentasi Website | ESA Labs</title>
+		<style>
+			:root {
+				--ink: #eaf0fb;
+				--body: #b7c3d8;
+				--muted: #8c9ab3;
+				--blue: #22d3ee;
+				--blue-dark: #67e8f9;
+				--blue-soft: rgba(34, 211, 238, 0.1);
+				--green: #34d399;
+				--purple: #a78bfa;
+				--red: #fb7185;
+				--sky: #38bdf8;
+				--paper: #050a17;
+				--surface: #0a1226;
+				--line: #1a2744;
+				--well: #060c1b;
+				--mono:
+					ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, Menlo,
+					monospace;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				scroll-padding-top: 84px;
+			}
+			@media (prefers-reduced-motion: no-preference) {
+				html {
+					scroll-behavior: smooth;
+				}
+			}
+			body {
+				margin: 0;
+				background-color: var(--paper);
+				background-image:
+					linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+					linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+				background-size: 44px 44px;
+				color: var(--body);
+				font:
+					16px/1.7 system-ui,
+					-apple-system,
+					"Segoe UI",
+					Roboto,
+					Arial,
+					sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+			:focus-visible {
+				outline: 3px solid #7fb3e0;
+				outline-offset: 3px;
+				border-radius: 4px;
+			}
+			.container {
+				width: min(1120px, calc(100% - 48px));
+				margin-inline: auto;
+			}
+
+			/* Header */
+			.topbar {
+				position: sticky;
+				top: 0;
+				z-index: 20;
+				background: rgba(5, 10, 23, 0.88);
+				backdrop-filter: blur(8px);
+				border-bottom: 1px solid var(--line);
+			}
+			.topbar .container {
+				min-height: 64px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 24px;
+			}
+			.brand {
+				font: 800 19px/1 var(--mono);
+				letter-spacing: 0.04em;
+				color: var(--ink);
+			}
+			.brand span {
+				color: var(--blue);
+			}
+			.topbar nav {
+				display: flex;
+				gap: 6px;
+			}
+			.topbar nav a {
+				padding: 8px 14px;
+				border-radius: 8px;
+				font: 600 14.5px/1.4 var(--mono);
+				font-weight: 600;
+				color: var(--muted);
+			}
+			.topbar nav a:hover {
+				background: var(--blue-soft);
+				color: var(--blue-dark);
+			}
+
+			/* Hero */
+			.hero {
+				display: grid;
+				grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+				gap: 56px;
+				align-items: center;
+				padding: 72px 0 64px;
+			}
+			.hero h1 .grad {
+				background: linear-gradient(90deg, #22d3ee, #34d399);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+			.hero h1 {
+				margin: 0 0 18px;
+				font-size: clamp(34px, 4.6vw, 52px);
+				line-height: 1.12;
+				letter-spacing: -0.025em;
+				color: var(--ink);
+			}
+			.hero p {
+				margin: 0;
+				max-width: 34em;
+				font-size: 18px;
+				color: var(--body);
+			}
+			.contents {
+				display: block;
+				margin: 0;
+				padding: 8px;
+				list-style: none;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 14px;
+			}
+			.contents-title {
+				padding: 14px 16px 6px;
+				font: 700 13px/1.4 var(--mono);
+				font-weight: 700;
+				color: var(--muted);
+			}
+			.contents a {
+				display: block;
+				padding: 14px 16px;
+				border-radius: 10px;
+			}
+			.contents a:hover {
+				background: var(--blue-soft);
+			}
+			.contents strong {
+				display: block;
+				font-size: 17px;
+				color: var(--ink);
+			}
+			.contents span {
+				display: block;
+				font-size: 14.5px;
+				color: var(--muted);
+				line-height: 1.5;
+			}
+
+			/* Section heading */
+			.section-head {
+				padding: 24px 0 36px;
+				max-width: 44em;
+			}
+			.section-wrap {
+				padding-top: 8px;
+			}
+			.section-head h2 {
+				margin: 0 0 10px;
+				font-size: 32px;
+				line-height: 1.2;
+				letter-spacing: -0.02em;
+				color: var(--ink);
+			}
+			.section-head p {
+				margin: 0;
+				font-size: 17px;
+			}
+
+			/* Showcase */
+			.showcase {
+				padding: 56px 0;
+				border-top: 1px solid var(--line);
+			}
+			.showcase-grid {
+				display: grid;
+				grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+				gap: 56px;
+				align-items: start;
+			}
+			.showcase.wide .showcase-grid {
+				grid-template-columns: 1fr;
+				gap: 32px;
+			}
+			.showcase.wide .showcase-info {
+				max-width: 44em;
+			}
+			.showcase-info {
+				position: sticky;
+				top: 96px;
+			}
+			.showcase.wide .showcase-info {
+				position: static;
+			}
+			.tag {
+				display: inline-block;
+				padding: 5px 14px;
+				border: 1px solid var(--tc, var(--blue));
+				border-radius: 999px;
+				background: color-mix(in srgb, var(--tc, var(--blue)) 12%, transparent);
+				color: var(--tc, var(--blue));
+				font: 700 13px/1.4 var(--mono);
+			}
+			#halaman-utama {
+				--tc: var(--sky);
+			}
+			#pusat-bantuan {
+				--tc: var(--purple);
+			}
+			#dashboard-admin {
+				--tc: var(--green);
+			}
+			.showcase-info h3 {
+				margin: 16px 0 12px;
+				font-size: 28px;
+				line-height: 1.25;
+				letter-spacing: -0.015em;
+				color: var(--ink);
+			}
+			.showcase-info p {
+				margin: 0;
+				font-size: 17px;
+			}
+			.showcase-info .points-title {
+				margin: 26px 0 8px;
+				font: 700 13px/1.4 var(--mono);
+				font-weight: 700;
+				color: var(--ink);
+			}
+			.points {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+			.points li {
+				position: relative;
+				padding: 8px 0 8px 30px;
+				font-size: 16px;
+				border-top: 1px solid var(--line);
+			}
+			.points li:first-child {
+				border-top: 0;
+			}
+			.points li::before {
+				content: "";
+				position: absolute;
+				left: 4px;
+				top: 17px;
+				width: 12px;
+				height: 7px;
+				border-left: 2.5px solid var(--tc, var(--blue));
+				border-bottom: 2.5px solid var(--tc, var(--blue));
+				transform: rotate(-45deg);
+			}
+
+			/* Screenshot frame */
+			.frame {
+				margin: 0;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 14px;
+				overflow: hidden;
+			}
+			.frame-bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				padding: 12px 18px;
+				border-bottom: 1px solid var(--line);
+				background: #0d1730;
+				font-size: 14px;
+				color: var(--muted);
+			}
+			.frame-bar strong {
+				color: var(--ink);
+			}
+			.frame-view {
+				position: relative;
+				display: block;
+				width: 100%;
+				padding: 0;
+				border: 0;
+				background: var(--well);
+				cursor: zoom-in;
+				text-align: center;
+			}
+			.frame-view.scroll {
+				height: min(78vh, 640px);
+				overflow-y: auto;
+				overscroll-behavior: contain;
+				padding: 20px;
+			}
+			.frame-view img {
+				display: block;
+				width: 100%;
+				height: auto;
+				margin-inline: auto;
+				background: #fff;
+				border-radius: 6px;
+				box-shadow:
+					0 0 0 1px rgba(255, 255, 255, 0.06),
+					0 8px 24px rgba(0, 0, 0, 0.45);
+			}
+			.frame-view.narrow img {
+				max-width: 338px;
+			}
+			.frame-view.landscape {
+				padding: 20px;
+			}
+			.zoom-btn {
+				padding: 6px 14px;
+				border: 1px solid var(--tc, var(--blue));
+				border-radius: 8px;
+				background: transparent;
+				color: var(--tc, var(--blue));
+				font: 600 13px/1.4 var(--mono);
+				cursor: pointer;
+			}
+			.zoom-btn:hover {
+				background: color-mix(in srgb, var(--tc, var(--blue)) 14%, transparent);
+			}
+
+			/* Features */
+			.features {
+				padding: 56px 0 24px;
+				border-top: 1px solid var(--line);
+			}
+			.feature-grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 20px;
+			}
+			.feature-card {
+				padding: 26px 24px 28px;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-top: 4px solid var(--tc);
+				border-radius: 12px;
+			}
+			.feature-card:nth-child(1) {
+				--tc: var(--sky);
+			}
+			.feature-card:nth-child(2) {
+				--tc: var(--purple);
+			}
+			.feature-card:nth-child(3) {
+				--tc: var(--green);
+			}
+			.feature-card h3 {
+				margin: 0 0 8px;
+				font-size: 20px;
+				color: var(--ink);
+			}
+			.feature-card p {
+				margin: 0;
+				font-size: 16px;
+			}
+
+			/* Closing + footer */
+			.closing {
+				margin: 56px 0;
+				padding: 44px 32px;
+				background: linear-gradient(
+					135deg,
+					rgba(34, 211, 238, 0.12),
+					rgba(52, 211, 153, 0.08)
+				);
+				border: 1px solid rgba(34, 211, 238, 0.35);
+				border-radius: 16px;
+				color: var(--body);
+				text-align: center;
+			}
+			.closing h2 {
+				max-width: 22em;
+				margin: 0 auto 10px;
+				font-size: 28px;
+				line-height: 1.3;
+				color: #fff;
+			}
+			.closing p {
+				margin: 0;
+				font-size: 16px;
+			}
+			.back-top {
+				display: inline-block;
+				margin-top: 20px;
+				padding: 10px 20px;
+				border-radius: 8px;
+				background: linear-gradient(90deg, #22d3ee, #34d399);
+				color: #04121f;
+				font: 700 14px/1.4 var(--mono);
+			}
+			.back-top:hover {
+				filter: brightness(1.1);
+			}
+			footer {
+				border-top: 1px solid var(--line);
+				background: rgba(5, 10, 23, 0.9);
+			}
+			footer .container {
+				display: flex;
+				justify-content: space-between;
+				gap: 16px;
+				padding: 22px 0;
+				font-size: 14px;
+				color: var(--muted);
+			}
+			footer strong {
+				color: var(--ink);
+			}
+
+			/* Lightbox */
+			.lightbox {
+				position: fixed;
+				inset: 0;
+				z-index: 50;
+				display: none;
+				overflow: auto;
+				padding: 72px 24px 40px;
+				background: rgba(3, 7, 16, 0.94);
+			}
+			.lightbox.open {
+				display: block;
+			}
+			.lightbox img {
+				display: block;
+				margin: 0 auto;
+				max-width: none;
+				height: auto;
+				background: #fff;
+				border-radius: 6px;
+			}
+			.lightbox-close {
+				position: fixed;
+				top: 16px;
+				right: 20px;
+				z-index: 51;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				height: 44px;
+				padding: 0 18px;
+				border: 0;
+				border-radius: 999px;
+				background: linear-gradient(90deg, #22d3ee, #34d399);
+				color: #04121f;
+				font: 700 14px/1 var(--mono);
+				cursor: pointer;
+			}
+			.lightbox-close:hover {
+				filter: brightness(1.1);
+			}
+
+			@media (max-width: 900px) {
+				.container {
+					width: min(calc(100% - 32px), 640px);
+				}
+				.topbar .container {
+					flex-wrap: wrap;
+					padding: 10px 0;
+					gap: 6px;
+				}
+				.topbar nav {
+					width: 100%;
+					justify-content: space-between;
+				}
+				.topbar nav a {
+					flex: 1;
+					text-align: center;
+					padding: 8px 6px;
+					font-size: 14px;
+				}
+				.hero {
+					grid-template-columns: 1fr;
+					gap: 32px;
+					padding: 44px 0 40px;
+				}
+				.hero p {
+					font-size: 17px;
+				}
+				.showcase {
+					padding: 44px 0;
+				}
+				.showcase-grid {
+					grid-template-columns: 1fr;
+					gap: 28px;
+				}
+				.showcase-info {
+					position: static;
+				}
+				.showcase-info h3 {
+					font-size: 24px;
+				}
+				.section-head h2 {
+					font-size: 27px;
+				}
+				.frame-view.scroll {
+					height: min(70vh, 560px);
+					padding: 14px;
+				}
+				.feature-grid {
+					grid-template-columns: 1fr;
+				}
+				.closing {
+					padding: 34px 22px;
+				}
+				footer .container {
+					flex-direction: column;
+					gap: 4px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header class="topbar" id="beranda">
+			<div class="container">
+				<a class="brand" href="#beranda">ESA <span>LABS</span></a>
+				<nav aria-label="Navigasi utama">
+					<a href="#beranda">Beranda</a><a href="#tampilan">Dokumentasi</a
+					><a href="#fitur">Area website</a>
+				</nav>
+			</div>
+		</header>
+		<main>
+			<div class="container hero">
+				<div>
+					<h1>
+						Dokumentasi tampilan website <span class="grad">ESA Labs</span>
+					</h1>
+					<p>
+						Dokumentasi visual website ESA Labs, mulai dari halaman utama, pusat
+						bantuan pengunjung, hingga dashboard administrator.
+					</p>
+				</div>
+				<nav class="contents" aria-label="Isi dokumentasi">
+					<div class="contents-title">Isi dokumentasi</div>
+					<ul style="margin: 0; padding: 0; list-style: none">
+						<li>
+							<a href="#halaman-utama"
+								><strong>Halaman utama</strong
+								><span>Profil, keahlian, dan roadmap komunitas</span></a
+							>
+						</li>
+						<li>
+							<a href="#pusat-bantuan"
+								><strong>Pusat bantuan</strong
+								><span>Widget live chat untuk pengunjung</span></a
+							>
+						</li>
+						<li>
+							<a href="#dashboard-admin"
+								><strong>Dashboard administrator</strong
+								><span>Pengelolaan konten dan aktivitas</span></a
+							>
+						</li>
+					</ul>
+				</nav>
+			</div>
+			<div class="container" id="tampilan">
+				<div class="section-head">
+					<h2>Tampilan website</h2>
+					<p>
+						Berikut tampilan utama website ESA Labs. Gambar yang panjang bisa
+						di-scroll di dalam bingkainya, atau klik gambar untuk melihatnya
+						dalam ukuran lebih besar.
+					</p>
+				</div>
+			</div>
+
+			<section class="showcase" id="halaman-utama">
+				<div class="container showcase-grid">
+					<div class="showcase-info">
+						<span class="tag">Website publik</span>
+						<h3>Halaman utama ESA Labs</h3>
+						<p>
+							Halaman utama menampilkan identitas ESA Labs, pengenalan
+							komunitas, informasi partner dan kolaborator, fokus keahlian,
+							informasi terbaru, serta technology roadmap.
+						</p>
+						<p class="points-title">Yang ditampilkan</p>
+						<ul class="points">
+							<li>Hero section dan pengenalan komunitas</li>
+							<li>Keahlian dan fokus komunitas</li>
+							<li>Informasi terbaru dan roadmap teknologi</li>
+						</ul>
+					</div>
+					<figure class="frame">
+						<figcaption class="frame-bar">
+							<span
+								><strong>Halaman utama</strong> &middot; scroll untuk melihat
+								seluruh halaman</span
+							>
+							<button class="zoom-btn" type="button" data-zoom="676">
+								Perbesar
+							</button>
+						</figcaption>
+						<button
+							class="frame-view scroll narrow"
+							type="button"
+							data-zoom="676"
+							aria-label="Perbesar gambar Halaman utama ESA Labs">
+							<img
+                src="/images/esa1.png"
+								alt="Tampilan Halaman Utama ESA Labs"
+								loading="lazy" />
+						</button>
+					</figure>
+				</div>
+			</section>
+			<section class="showcase wide" id="pusat-bantuan">
+				<div class="container showcase-grid">
+					<div class="showcase-info">
+						<span class="tag">Live chat</span>
+						<h3>Pusat bantuan</h3>
+						<p>
+							Widget pusat bantuan menyediakan kanal komunikasi bagi pengunjung
+							untuk mengirim pesan kepada admin website.
+						</p>
+						<p class="points-title">Yang ditampilkan</p>
+						<ul class="points">
+							<li>Status ketersediaan admin</li>
+							<li>Pilihan topik bantuan dan konsultasi</li>
+							<li>Kolom nama, email, dan pesan</li>
+						</ul>
+					</div>
+					<figure class="frame">
+						<figcaption class="frame-bar">
+							<span
+								><strong>Pusat bantuan</strong> &middot; klik gambar untuk
+								memperbesar</span
+							>
+							<button class="zoom-btn" type="button" data-zoom="1600">
+								Perbesar
+							</button>
+						</figcaption>
+						<button
+							class="frame-view landscape"
+							type="button"
+							data-zoom="1600"
+							aria-label="Perbesar gambar Pusat bantuan">
+							<img src="/images/esa2.png"
+								alt="Tampilan Pusat Bantuan"
+								loading="lazy" />
+						</button>
+					</figure>
+				</div>
+			</section>
+			<section class="showcase" id="dashboard-admin">
+				<div class="container showcase-grid">
+					<div class="showcase-info">
+						<span class="tag">Panel admin</span>
+						<h3>Dashboard administrator</h3>
+						<p>
+							Dashboard admin menjadi pusat pengelolaan website. Admin dapat
+							memantau ringkasan konten, aktivitas, notifikasi, serta mengakses
+							menu pengelolaan.
+						</p>
+						<p class="points-title">Yang ditampilkan</p>
+						<ul class="points">
+							<li>Ringkasan jumlah konten dan layanan</li>
+							<li>Pengelolaan artikel, project, banner, dan layanan</li>
+							<li>Learn Academy, aktivitas, dan notifikasi</li>
+						</ul>
+					</div>
+					<figure class="frame">
+						<figcaption class="frame-bar">
+							<span
+								><strong>Dashboard admin</strong> &middot; scroll untuk melihat
+								seluruh halaman</span
+							>
+							<button class="zoom-btn" type="button" data-zoom="1300">
+								Perbesar
+							</button>
+						</figcaption>
+						<button
+							class="frame-view scroll"
+							type="button"
+							data-zoom="1300"
+							aria-label="Perbesar gambar Dashboard administrator">
+							<img
+                src="/images/esa3.png"
+								alt="Tampilan Dashboard Administrator"
+								loading="lazy" />
+						</button>
+					</figure>
+				</div>
+			</section>
+			<section class="features" id="fitur">
+				<div class="container">
+					<div class="section-head" style="padding-top: 0">
+						<h2>Area utama website</h2>
+					</div>
+					<div class="feature-grid">
+						<article class="feature-card">
+							<h3>Website publik</h3>
+							<p>
+								Menyampaikan profil, layanan, aktivitas, dan informasi ESA Labs
+								kepada pengunjung.
+							</p>
+						</article>
+						<article class="feature-card">
+							<h3>Komunikasi</h3>
+							<p>
+								Memudahkan pengunjung menghubungi admin melalui widget pusat
+								bantuan.
+							</p>
+						</article>
+						<article class="feature-card">
+							<h3>Administrasi</h3>
+							<p>
+								Menyediakan dashboard untuk pengelolaan konten dan pemantauan
+								aktivitas website.
+							</p>
+						</article>
+					</div>
+				</div>
+			</section>
+			<div class="container">
+				<section class="closing" id="kontak">
+					<H1>Dokumentasi tampilan website ESA Labs.</H1>
+					<a class="back-top" href="../index.html#projects">Kembali</a>
+				</section>
+			</div>
+		</main>
+		<footer>
+			<div class="container">
+				<strong>ESA LABS</strong><span>Website Documentation &copy; 2026</span>
+			</div>
+		</footer>
+
+		<div
+			class="lightbox"
+			id="lightbox"
+			role="dialog"
+			aria-modal="true"
+			aria-label="Pratinjau gambar">
+			<button class="lightbox-close" type="button">Tutup &times;</button>
+			<img src="" alt="" />
+		</div>
+		<script>
+			const lightbox = document.getElementById("lightbox");
+			const preview = lightbox.querySelector("img");
+			const closeBtn = lightbox.querySelector(".lightbox-close");
+			let lastTrigger = null;
+			function openLightbox(trigger) {
+				const img = trigger.closest(".frame").querySelector("img");
+				const zoom = parseInt(trigger.dataset.zoom, 10) || 1200;
+				lastTrigger = trigger;
+				preview.src = img.src;
+				preview.alt = img.alt;
+				preview.style.width = Math.min(zoom, window.innerWidth - 48) + "px";
+				lightbox.classList.add("open");
+				lightbox.scrollTop = 0;
+				document.body.style.overflow = "hidden";
+				closeBtn.focus();
+			}
+			function closeLightbox() {
+				lightbox.classList.remove("open");
+				preview.src = "";
+				document.body.style.overflow = "";
+				if (lastTrigger) lastTrigger.focus();
+			}
+			document
+				.querySelectorAll(".frame-view, .zoom-btn")
+				.forEach((el) => el.addEventListener("click", () => openLightbox(el)));
+			closeBtn.addEventListener("click", closeLightbox);
+			lightbox.addEventListener("click", (e) => {
+				if (e.target === lightbox) closeLightbox();
+			});
+			document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape" && lightbox.classList.contains("open"))
+					closeLightbox();
+			});
+		</script>
+	</body>
+</html>
